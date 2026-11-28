@@ -14,7 +14,10 @@ const int motor1In2 = 18;
 const int motor2In1 = 23;
 const int motor2In2 = 4;
 //button pins
-const int bumperPin = 27;
+const int bumperPin1 = 27;
+const int bumperPin2 = 12;
+const int bumperPin3 = 13;
+const int bumperPin4 = 14;
 //ultrasonic pins
 const int trigPin = 26;
 const int echoPin = 25;
@@ -161,7 +164,10 @@ void setup() {
   startCount2 = encoderCount2;
   interrupts();
 
-  pinMode(bumperPin, INPUT_PULLUP);
+  pinMode(bumperPin1, INPUT_PULLUP);
+  pinMode(bumperPin2, INPUT_PULLUP);
+  pinMode(bumperPin3, INPUT_PULLUP);
+  pinMode(bumperPin4, INPUT_PULLUP);
   // Initialize MPU6050
   Wire.begin(21, 22);  // ESP32 SDA, SCL
 
@@ -179,7 +185,20 @@ void setup() {
 }
 
 void loop() {
-  if (digitalRead(bumperPin) == HIGH) {
+  //change code later for specific button locations
+  if (digitalRead(bumperPin1) == HIGH) {
+    coaststop();
+    return;
+  }
+  if (digitalRead(bumperPin2) == HIGH) {
+    coaststop();
+    return;
+  }
+  if (digitalRead(bumperPin3) == HIGH) {
+    coaststop();
+    return;
+  }
+  if (digitalRead(bumperPin4) == HIGH) {
     coaststop();
     return;
   }
