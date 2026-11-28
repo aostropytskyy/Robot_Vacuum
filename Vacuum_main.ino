@@ -143,6 +143,26 @@ void gyro_accel(){
   delay(250);
 }
 
+void button_movement(){
+  //change code later for specific button locations
+  if (digitalRead(bumperPin1) == HIGH) {
+    coaststop();
+    return;
+  }
+  if (digitalRead(bumperPin2) == HIGH) {
+    coaststop();
+    return;
+  }
+  if (digitalRead(bumperPin3) == HIGH) {
+    coaststop();
+    return;
+  }
+  if (digitalRead(bumperPin4) == HIGH) {
+    coaststop();
+    return;
+  }
+}
+
 void setup() {
   Serial.begin(115200);
 
@@ -185,23 +205,7 @@ void setup() {
 }
 
 void loop() {
-  //change code later for specific button locations
-  if (digitalRead(bumperPin1) == HIGH) {
-    coaststop();
-    return;
-  }
-  if (digitalRead(bumperPin2) == HIGH) {
-    coaststop();
-    return;
-  }
-  if (digitalRead(bumperPin3) == HIGH) {
-    coaststop();
-    return;
-  }
-  if (digitalRead(bumperPin4) == HIGH) {
-    coaststop();
-    return;
-  }
+  button_movement();
 
   forward();
   ultradistance();
