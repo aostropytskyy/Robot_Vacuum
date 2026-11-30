@@ -31,7 +31,6 @@ const long ticksPerTurn = 194;
 bool motor1Moving = false;
 bool motor2Moving = false;
 
-
 void IRAM_ATTR onEncoderA() {
   if (digitalRead(encoderA) == digitalRead(encoderB)) {
     encoderCount1++;
@@ -94,7 +93,6 @@ void ultradistance(){
   delayMicroseconds(10);
   digitalWrite(trigPin, LOW);
   int count = 0;
-
   // Timeout after 30 ms, about 5 m maximum
   unsigned long duration = pulseIn(echoPin, HIGH, 30000);
 
@@ -143,24 +141,25 @@ void gyro_accel(){
   delay(250);
 }
 
-void button_movement(){
+bool button_movement(){
   //change code later for specific button locations
   if (digitalRead(bumperPin1) == HIGH) {
     coaststop();
-    return;
+    return true;
   }
   if (digitalRead(bumperPin2) == HIGH) {
     coaststop();
-    return;
+    return true;
   }
   if (digitalRead(bumperPin3) == HIGH) {
     coaststop();
-    return;
+    return true;
   }
   if (digitalRead(bumperPin4) == HIGH) {
     coaststop();
-    return;
+    return true;
   }
+  return false;
 }
 
 void setup() {
@@ -205,7 +204,9 @@ void setup() {
 }
 
 void loop() {
-  button_movement();
+  if(button_movement()){
+    return;
+  }
 
   forward();
   ultradistance();
