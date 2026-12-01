@@ -1,7 +1,9 @@
 #include <Wire.h>
 #include <Adafruit_MPU6050.h>
 #include <Adafruit_Sensor.h>
+#include <ESP32Servo.h>
 Adafruit_MPU6050 mpu;
+Servo esc;
 
 //Variables
 //Motor pins
@@ -22,7 +24,8 @@ const int bumperPin4 = 14;
 const int trigPin = 26;
 const int echoPin = 25;
 //Gyro uses I2C pins 21 (SDA) and 22 (SCL)
-
+//esc pin
+const int escPin = 2;
 volatile long encoderCount1 = 0;
 volatile long encoderCount2 = 0;
 long startCount1 = 0;
@@ -201,6 +204,12 @@ void setup() {
   // Initialize ultrasonic sensor pins
   pinMode(trigPin, OUTPUT);
   pinMode(echoPin, INPUT);
+  //esc setup
+  esc.setPeriodHertz(50);
+  esc.attach(escPin, 1000, 2000);
+
+  // Arm ESC
+  esc.writeMicroseconds(1000);
 }
 
 void loop() {
@@ -209,6 +218,8 @@ void loop() {
   }
 
   forward();
+  //for esc
+  //esc.writeMicroseconds(1150);
   ultradistance();
 
   noInterrupts();
